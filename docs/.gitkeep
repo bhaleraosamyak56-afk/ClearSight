@@ -1,0 +1,11 @@
+# This file ensures the docs/ directory is tracked by Git.
+#
+# Directory Structure (expected):
+# docs/
+#   architecture/  # System architecture diagrams and docs
+#   api/           # API reference (auto-generated from docstrings)
+#   guides/        # User guides and tutorials
+#   contributing/  # Contribution guidelines
+#   changelog.md   # Version history
+#
+# Build with: mkdocs serve (if using MkDocs) or sphinx-build

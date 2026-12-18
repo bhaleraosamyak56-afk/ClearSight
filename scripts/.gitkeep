@@ -1,0 +1,12 @@
+# This file ensures the scripts/ directory is tracked by Git.
+#
+# Directory Structure (expected):
+# scripts/
+#   setup/         # Environment setup, dependency installation
+#   data/          # Data download, conversion, preprocessing
+#   training/      # Training launch scripts
+#   evaluation/    # Evaluation launch scripts
+#   inference/     # Inference/export launch scripts
+#   utils/         # Utility scripts
+#
+# Scripts should be executable and have proper shebangs.

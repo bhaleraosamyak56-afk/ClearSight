@@ -1,0 +1,32 @@
+# ClearSight — EditorConfig
+# ==========================
+# https://editorconfig.org
+# This file ensures consistent coding style across editors and IDEs.
+
+root = true
+
+[*]
+indent_style = space
+indent_size = 4
+end_of_line = lf
+charset = utf-8
+trim_trailing_whitespace = true
+insert_final_newline = true
+max_line_length = 100
+
+[*.{py,pyx,pxd,pxi}]
+indent_size = 4
+
+[*.{yml,yaml,toml,json}]
+indent_size = 2
+
+[*.{md,txt,rst}]
+trim_trailing_whitespace = false
+
+[Makefile]
+indent_style = tab
+
+# Python-specific (enforced by Ruff/Black)
+[*.py]
+# Black-compatible settings
+# line_length = 88 (set in pyproject.toml)

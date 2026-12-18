@@ -1,0 +1,11 @@
+# This file ensures the datasets/ directory is tracked by Git.
+#
+# Directory Structure (expected):
+# datasets/
+#   raw/           # Original downloaded datasets (gitignored)
+#   processed/     # Converted/preprocessed datasets (gitignored)
+#   splits/        # Train/val/test split files (txt, json)
+#   metadata/      # Dataset statistics, class mappings
+#
+# Large datasets and raw data should NOT be committed.
+# Use DVC, Git LFS, or cloud storage for dataset versioning.

@@ -1,0 +1,10 @@
+# This file ensures the tests/ directory is tracked by Git.
+#
+# Directory Structure (expected):
+# tests/
+#   unit/          # Unit tests for individual functions/classes
+#   integration/   # Integration tests for pipelines
+#   fixtures/      # Test fixtures and sample data
+#   conftest.py    # Pytest configuration and shared fixtures
+#
+# Run tests with: pytest tests/ -v --cov=src

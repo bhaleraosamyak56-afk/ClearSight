@@ -1,0 +1,11 @@
+# This file ensures the models/ directory is tracked by Git.
+#
+# Directory Structure (expected):
+# models/
+#   checkpoints/   # Training checkpoints (gitignored - large)
+#   weights/       # Final model weights (gitignored - large)
+#   exports/       # ONNX, TensorRT, TorchScript exports (gitignored)
+#   architectures/ # Model definition files (YAML, Python) - TRACKED
+#
+# Model weights and checkpoints should NOT be committed.
+# Use model registry (MLflow, Weights & Biases, DVC) for versioning.

@@ -1,0 +1,12 @@
+# This file ensures the notebooks/ directory is tracked by Git.
+#
+# Directory Structure (expected):
+# notebooks/
+#   exploratory/   # EDA, data exploration notebooks
+#   training/      # Training experiment notebooks
+#   evaluation/    # Evaluation and analysis notebooks
+#   inference/     # Inference demo notebooks
+#   templates/     # Reusable notebook templates
+#
+# Notebooks with large outputs should be cleared before commit.
+# Use `jupyter nbconvert --ClearOutputPreprocessor.enabled=True` to strip outputs.

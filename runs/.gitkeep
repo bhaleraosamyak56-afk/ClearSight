@@ -1,0 +1,10 @@
+# This file ensures the runs/ directory is tracked by Git.
+#
+# Directory Structure (expected):
+# runs/
+#   train/         # Training run outputs (logs, metrics, checkpoints) - gitignored
+#   eval/          # Evaluation run outputs - gitignored
+#   inference/     # Inference run outputs - gitignored
+#
+# All run outputs are generated artifacts and should NOT be committed.
+# Use experiment tracking (MLflow, Weights & Biases, TensorBoard) instead.

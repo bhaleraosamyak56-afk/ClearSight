@@ -1,0 +1,6 @@
+# This file ensures the configs/ directory is tracked by Git.
+# Place YAML/JSON configuration files here:
+# - model configs (yolo.yaml, hyperparameters.yaml)
+# - training configs (train.yaml, optimizer.yaml)
+# - dataset configs (dataset.yaml, splits.yaml)
+# - inference configs (inference.yaml, export.yaml)

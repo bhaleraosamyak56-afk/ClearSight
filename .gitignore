@@ -1,0 +1,121 @@
+# ClearSight — Git Ignore Rules
+# ===============================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+*.egg-info/
+dist/
+build/
+pip-wheel-metadata/
+
+# --- Virtual Environments ---
+.venv/
+venv/
+env/
+ENV/
+conda-env/
+
+# --- IDE/Editor ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- Project Specific ---
+# Data (large files)
+datasets/raw/
+datasets/processed/
+*.csv
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.npz
+*.npy
+
+# Models & Weights (large files)
+models/checkpoints/
+models/weights/
+models/exports/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.trt
+*.bin
+*.safetensors
+
+# Runs & Outputs
+runs/train/
+runs/eval/
+runs/inference/
+runs/detect/
+runs/classify/
+runs/segment/
+runs/pose/
+runs/obb/
+
+# Results (large artifacts)
+results/plots/
+results/reports/
+results/predictions/
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.html
+
+# Logs
+*.log
+logs/
+wandb/
+mlruns/
+tensorboard/
+.lightning/
+
+# Jupyter Notebooks (output cells)
+.ipynb_checkpoints/
+**/*.ipynb  # Optionally ignore notebooks, or use nbstripout
+
+# OS & Temp
+*.tmp
+*.temp
+temp/
+tmp/
+*.bak
+*.backup
+
+# --- Exceptions (DO track these) ---
+!configs/.gitkeep
+!datasets/.gitkeep
+!models/.gitkeep
+!runs/.gitkeep
+!results/.gitkeep
+!notebooks/.gitkeep
+!tests/.gitkeep
+!docs/.gitkeep
+!scripts/.gitkeep
+!src/**/__init__.py
+
+# --- Configuration files to track ---
+# pyproject.toml
+# .editorconfig
+# .gitignore
+# README.md
+# CONTRIBUTING.md
+# requirements.txt
+# requirements-lock.txt
+# environment.yml

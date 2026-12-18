@@ -1,0 +1,91 @@
+# ClearSight — Pre-commit Hooks
+# ===============================
+# Install: pre-commit install
+# Run manually: pre-commit run --all-files
+# Update: pre-commit autoupdate
+
+repos:
+  # --- Ruff: Fast Python linter & formatter (replaces black, isort, flake8, etc.) ---
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      # Lint (with auto-fix)
+      - id: ruff
+        args: [--fix, --exit-non-zero-on-fix]
+        types_or: [python, pyi]
+      # Format (Black-compatible)
+      - id: ruff-format
+        types_or: [python, pyi]
+
+  # --- mypy: Static type checking ---
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v2.5.0
+    hooks:
+      - id: mypy
+        args: [--config-file=pyproject.toml, --cache-dir=.mypy_cache]
+        additional_dependencies:
+          - types-requests
+          - types-PyYAML
+          - types-tqdm
+          - torch
+          - torchvision
+          - ultralytics
+          - numpy
+          - pandas
+          - pillow
+          - opencv-python-headless
+          - albumentations
+          - matplotlib
+          - scipy
+          - scikit-learn
+          - scikit-image
+        types_or: [python, pyi]
+        exclude: ^(notebooks|scripts)/
+
+  # --- Basic file checks ---
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+        args: [--allow-multiple-documents]
+      - id: check-toml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: requirements-txt-fixer
+      - id: check-case-conflict
+
+  # --- Check for large files ---
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=500]
+
+  # --- Jupyter notebook output cleaning ---
+  - repo: https://github.com/kynan/nbstripout
+    rev: 0.8.1
+    hooks:
+      - id: nbstripout
+        args: ["--keep-output", "false"]
+
+  # --- License headers (optional) ---
+  # - repo: https://github.com/pre-commit/pre-commit-hooks
+  #   rev: v5.0.0
+  #   hooks:
+  #     - id: check-license-header
+  #       args: ["--license-header=MIT License.*ClearSight Team"]
+
+# --- Configuration ---
+ci:
+  autofix_commit_msg: "style: pre-commit auto-fixes"
+  autofix_prs: true
+  autoupdate_branch: ""
+  autoupdate_commit_msg: "chore: pre-commit autoupdate"
+  autoupdate_schedule: monthly
+  skip: []
+  submodules: false

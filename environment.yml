@@ -1,0 +1,83 @@
+# ClearSight — Conda Environment Specification
+# ============================================
+# Usage:
+#   conda env create -f environment.yml
+#   conda activate ClearSight
+#
+# For teammates with different CUDA versions or CPU-only machines:
+# 1. Create env from this file (will install CPU PyTorch by default)
+# 2. Then install correct PyTorch variant:
+#    conda install pytorch torchvision torchaudio pytorch-cuda=12.8 -c pytorch -c nvidia
+#    Or for CPU-only: conda install pytorch torchvision torchaudio cpuonly -c pytorch
+#    Or for CUDA 12.6: conda install pytorch torchvision torchaudio pytorch-cuda=12.6 -c pytorch -c nvidia
+
+name: ClearSight
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  # --- Core Python & System ---
+  - python=3.12
+  - pip
+  - wheel
+  - setuptools
+
+  # --- Numerical & Scientific (conda-forge preferred for MKL/BLAS optimization) ---
+  - numpy=2.5
+  - scipy=1.13
+  - pandas=3.1
+  - scikit-learn=1.5
+  - scikit-image=0.24
+  - matplotlib=3.9
+  - seaborn=0.13
+  - pillow=10.4
+  - tifffile=2024.12
+  - imageio=2.35
+
+  # --- Computer Vision ---
+  - opencv=4.10
+
+  # --- Configuration & Logging ---
+  - pyyaml=6.0
+  - python-json-logger=4.2
+
+  # --- Utilities ---
+  - tqdm=4.66
+  - requests=2.32
+  - psutil=7.0
+  - filelock=3.16
+
+  # --- PyTorch (CPU placeholder — replace with CUDA variant after env creation) ---
+  # The pytorch channel provides CUDA-enabled builds. See comments above for install commands.
+  - pytorch=2.5
+  - torchvision=0.20
+  - torchaudio=2.5
+  - cpuonly  # Placeholder; remove when installing CUDA variant
+
+  # --- Pip-only packages ---
+  - pip:
+      # Deep Learning / CV
+      - ultralytics==8.4.244
+      - albumentations==2.0.7
+
+      # Visualization extras
+      - nvidia-ml-py==13.620.70  # GPU monitoring
+
+      # Development tools (installed in env for consistency)
+      - pytest==8.3
+      - pytest-cov==6.0
+      - pytest-xdist==3.6
+      - ruff==0.8.0
+      - black==24.10
+      - isort==5.13
+      - mypy==1.13
+      - pre-commit==4.0
+      - ipykernel==6.29
+      - jupyterlab==4.2
+
+      # Type stubs
+      - types-requests==2.32
+      - types-PyYAML==6.0
+      - types-tqdm==4.66
